@@ -45,3 +45,5 @@ docs/metrics.js   pure metric functions (shared with tests)
 server.mjs        static server + authenticated GitHub API proxy
 test/             node:test unit tests  →  npm test
 ```
+
+> Tip: leave the dashboard on the booth screen and invite people to scan the QR code.
