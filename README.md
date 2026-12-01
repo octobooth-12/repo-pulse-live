@@ -47,3 +47,13 @@ test/             node:test unit tests  →  npm test
 ```
 
 > Tip: leave the dashboard on the booth screen and invite people to scan the QR code.
+
+## Record a demo video
+
+No ffmpeg or packages are needed. This uses headless Chrome's screencast and macOS AVFoundation:
+
+```bash
+swiftc -O tools/encode.swift -o /tmp/encode
+node tools/record.mjs /tmp/pulse-frames      # opens a real issue and waits for the agent reply
+/tmp/encode /tmp/pulse-frames ~/Movies/repo-pulse-demo.mp4
+```
