@@ -1,0 +1,12 @@
+{
+  "name": "repo-pulse-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live dashboard: agent vs human comments, PR lifecycle time, and CI health for a GitHub repo.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}

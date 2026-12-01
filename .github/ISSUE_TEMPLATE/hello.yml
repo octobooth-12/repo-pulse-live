@@ -1,0 +1,22 @@
+name: 👋 Join the live demo
+description: Open an issue and watch it appear on the Repo Pulse dashboard.
+title: "👋 Hello from "
+labels: []
+body:
+  - type: input
+    id: from
+    attributes:
+      label: Where are you joining from?
+      placeholder: e.g. Bengaluru, the booth, my phone
+  - type: dropdown
+    id: team
+    attributes:
+      label: Who writes more of your code reviews?
+      options:
+        - Humans 🧑
+        - Agents 🤖
+        - A healthy mix 🤝
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should this dashboard show next?

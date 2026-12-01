@@ -1,0 +1,38 @@
+name: Pulse agent
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+permissions:
+  issues: write
+  pull-requests: write
+jobs:
+  greet:
+    if: github.event_name == 'issues'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Agent replies to the new issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUM: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          gh label create live-demo --repo "$REPO" --color A371F7 --description "Opened during the live demo" --force
+          gh issue edit "$NUM" --repo "$REPO" --add-label live-demo
+          gh issue comment "$NUM" --repo "$REPO" --body "🤖 Hi @$AUTHOR — I'm this repo's agent. Your issue just landed on the **Repo Pulse** live dashboard (look up at the screen!). This comment counts on the *agents* side; reply here and you'll tip the scale back toward *humans*. Type \`/agent\` in a comment to summon me again."
+  reply:
+    if: github.event_name == 'issue_comment' && github.event.comment.user.type != 'Bot' && contains(github.event.comment.body, '/agent')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Agent answers the summon
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUM: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.comment.user.login }}
+        run: |
+          gh issue comment "$NUM" --repo "$REPO" --body "🤖 You rang, @$AUTHOR? Another agent comment for the dashboard. Humans: your move! 🧑"
