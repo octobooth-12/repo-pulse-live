@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'docs');
 const PORT = Number(process.env.PORT || 4173);
-const REPO = process.env.REPO || 'octobooth/repo-pulse-live';
+const REPO = process.env.REPO || 'octobooth-12/repo-pulse-live';
 const POLL_MS = Number(process.env.POLL_MS || 5000);
 
 let token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';

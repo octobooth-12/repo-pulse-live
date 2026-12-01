@@ -28,7 +28,7 @@ The server uses `GITHUB_TOKEN` / `GH_TOKEN` or `gh auth token` to call the GitHu
 
 | Env var | Default | Purpose |
 | --- | --- | --- |
-| `REPO` | `octobooth/repo-pulse-live` | Repository to watch |
+| `REPO` | `octobooth-12/repo-pulse-live` | Repository to watch |
 | `PORT` | `4173` | Local port (binds to 127.0.0.1) |
 | `POLL_MS` | `5000` | Browser refresh interval |
 

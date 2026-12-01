@@ -4,7 +4,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ago = (t) => (Number.isFinite(t) ? `${M.formatDuration(Date.now() - t)} ago` : '');
 
-let cfg = { apiBase: 'https://api.github.com', repo: 'octobooth/repo-pulse-live', pollMs: 60_000, mode: 'static' };
+let cfg = { apiBase: 'https://api.github.com', repo: 'octobooth-12/repo-pulse-live', pollMs: 60_000, mode: 'static' };
 try {
   const r = await fetch('config.json', { cache: 'no-store' });
   if (r.ok) cfg = { ...cfg, ...(await r.json()), mode: 'live' };
